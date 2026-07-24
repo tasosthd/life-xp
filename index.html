@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0F1419" />
+  <meta name="description" content="Turn your real life into an RPG. Log your day, earn XP, build streaks, and level up." />
+  <title>Life XP — Turn Your Day Into Progress</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Life XP home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M24 4 42 14v20L24 44 6 34V14L24 4Z" fill="currentColor" opacity=".18"/>
+            <path d="m16 25 5 5 11-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Life XP</strong>
+          <small>Build your character</small>
+        </span>
+      </a>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-scroll="top">
+          <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-scroll="composer-card">
+          <span class="nav-icon">＋</span><span>Log progress</span>
+        </button>
+        <button class="nav-item" data-scroll="skills-card">
+          <span class="nav-icon">◇</span><span>Skills</span>
+        </button>
+        <button class="nav-item" data-scroll="history-card">
+          <span class="nav-icon">↺</span><span>History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="side-card">
+        <span class="eyebrow">CURRENT QUEST</span>
+        <strong id="sideQuestTitle">Log your first win</strong>
+        <p id="sideQuestCopy">Describe one useful thing you completed today.</p>
+        <div class="mini-progress"><span id="sideQuestProgress"></span></div>
+      </div>
+
+      <button class="profile-button" id="openSettings" type="button">
+        <span class="avatar">Y</span>
+        <span class="profile-copy">
+          <strong>Your profile</strong>
+          <small id="profileLevel">Level 1</small>
+        </span>
+        <span aria-hidden="true">•••</span>
+      </button>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div>
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+          <p class="topbar-kicker" id="todayLabel">TODAY</p>
+          <h1>Turn today into XP.</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill" id="engineStatus"><i></i> Local engine</span>
+          <button class="icon-button" id="resetDemo" type="button" title="Reset all data" aria-label="Reset all data">↻</button>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="level-card panel">
+          <div class="level-copy">
+            <span class="eyebrow">YOUR CHARACTER</span>
+            <div class="level-row">
+              <span class="level-number" id="heroLevel">01</span>
+              <div>
+                <p>Current level</p>
+                <h2 id="levelTitle">Rookie Builder</h2>
+              </div>
+            </div>
+            <div class="xp-progress-block">
+              <div class="progress-labels">
+                <span id="levelXpLabel">0 / 100 XP</span>
+                <span id="nextLevelLabel">100 XP to level up</span>
+              </div>
+              <div class="xp-track"><span id="levelProgress"></span></div>
+            </div>
+          </div>
+          <div class="level-orbit" aria-label="Level progress">
+            <svg viewBox="0 0 160 160">
+              <circle class="orbit-bg" cx="80" cy="80" r="66"></circle>
+              <circle class="orbit-progress" id="orbitProgress" cx="80" cy="80" r="66"></circle>
+            </svg>
+            <div>
+              <strong id="orbitPercent">0%</strong>
+              <small>LEVEL</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="stat-card panel">
+          <span class="stat-icon">⚡</span>
+          <div>
+            <span class="eyebrow">TODAY'S XP</span>
+            <strong id="todayXp">0</strong>
+            <small id="todayDelta">Start with one real win</small>
+          </div>
+        </article>
+
+        <article class="stat-card panel">
+          <span class="stat-icon">🔥</span>
+          <div>
+            <span class="eyebrow">CURRENT STREAK</span>
+            <strong><span id="streakCount">0</span><em> days</em></strong>
+            <small id="streakCopy">Log progress today</small>
+          </div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="composer-card panel" id="composer-card">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">DAILY CHECK-IN</span>
+              <h2>What did you accomplish?</h2>
+            </div>
+            <span class="keyboard-hint">⌘ + Enter</span>
+          </div>
+
+          <div class="composer-wrap">
+            <textarea id="dayEntry" maxlength="1000" placeholder="Example: Worked my shift, practised Premiere Pro for 45 minutes, walked 3 km and finished an important client task..."></textarea>
+            <div class="composer-footer">
+              <div class="composer-meta">
+                <span id="charCount">0 / 1000</span>
+                <span id="privacyNote">Stored on this device</span>
+              </div>
+              <button class="primary-button" id="analyzeButton" type="button">
+                <span class="button-label">Analyze & earn XP</span>
+                <span class="button-loading" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-prompts" aria-label="Example entries">
+            <button type="button">Practised a skill for 45 minutes</button>
+            <button type="button">Finished an important task</button>
+            <button type="button">Exercised and ate well</button>
+          </div>
+        </article>
+
+        <aside class="daily-quest-card panel">
+          <div class="quest-topline">
+            <span class="eyebrow">DAILY QUEST</span>
+            <span class="quest-reward">+25 XP</span>
+          </div>
+          <div class="quest-symbol">◆</div>
+          <h3 id="questTitle">Create momentum</h3>
+          <p id="questDescription">Log at least one meaningful action before the day ends.</p>
+          <div class="quest-footer">
+            <span id="questState">0 / 1 completed</span>
+            <span id="questCheck">○</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <article class="skills-card panel" id="skills-card">
+          <div class="panel-heading compact">
+            <div>
+              <span class="eyebrow">SKILL TREE</span>
+              <h2>Your attributes</h2>
+            </div>
+            <span class="mono-note">ALL TIME XP</span>
+          </div>
+          <div class="skills-list" id="skillsList"></div>
+        </article>
+
+        <article class="week-card panel">
+          <div class="panel-heading compact">
+            <div>
+              <span class="eyebrow">CONSISTENCY</span>
+              <h2>This week</h2>
+            </div>
+            <strong id="weekXp">0 XP</strong>
+          </div>
+          <div class="week-bars" id="weekBars"></div>
+          <div class="week-footer">
+            <span><i class="legend active"></i> Activity logged</span>
+            <span><i class="legend"></i> No activity</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="history-card panel" id="history-card">
+        <div class="panel-heading compact">
+          <div>
+            <span class="eyebrow">ACTIVITY FEED</span>
+            <h2>Recent progress</h2>
+          </div>
+          <button class="text-button" id="clearHistory" type="button">Clear history</button>
+        </div>
+        <div class="activity-list" id="activityList"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Life XP <span id="year"></span></span>
+        <span>Progress beats perfection.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">SETTINGS</span>
+          <h2 id="settingsTitle">Scoring engine</h2>
+        </div>
+        <button class="icon-button" id="closeSettings" aria-label="Close settings">×</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Use OpenAI analysis</strong>
+          <p>Calls the secure <code>/api/analyze</code> route. Falls back to local scoring if unavailable.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="aiToggle" />
+          <span></span>
+        </label>
+      </div>
+
+      <div class="setting-row stacked">
+        <div>
+          <strong>Display name</strong>
+          <p>Used only inside this browser.</p>
+        </div>
+        <input class="text-input" id="displayNameInput" maxlength="24" value="You" />
+      </div>
+
+      <div class="modal-note">
+        <strong>Security:</strong> never put an OpenAI API key in <code>app.js</code>. Add it as an environment variable on Vercel.
+      </div>
+
+      <button class="primary-button full" id="saveSettings" type="button">Save settings</button>
+    </section>
+  </div>
+
+  <div class="level-up-overlay" id="levelUpOverlay" aria-hidden="true">
+    <div class="level-up-card">
+      <span>LEVEL UP</span>
+      <strong id="levelUpNumber">2</strong>
+      <h2 id="levelUpTitle">Momentum Maker</h2>
+      <p>Your actions are becoming your identity.</p>
+      <button class="primary-button" id="closeLevelUp">Keep building</button>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

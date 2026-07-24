@@ -1,0 +1,20 @@
+{
+  "name": "life-xp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A gamified daily progress tracker with optional OpenAI scoring.",
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check app.js && node --check api/analyze.js"
+  },
+  "dependencies": {
+    "openai": "^5.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^44.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
